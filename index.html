@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>СЕРЕЖНИКОВ — калькулятор типографии</title>
 <style>
 :root{--bg:#f7f8fc;--card:rgba(255,255,255,.94);--text:#17191c;--muted:#667080;--line:#e5e8ef;--accent:#17191c;--cyan:#16c7ff;--blue:#4d7cff;--mag:#f1268f;--pink:#ff4ca5;--yel:#ffd84d;--shadow:0 18px 50px rgba(37,54,90,.10)}
@@ -115,6 +115,7 @@ input,select{width:100%;padding:12px;border:1px solid #d9dde5;border-radius:10px
 .print-option-icon{display:inline-flex;flex:none;width:42px;height:42px;align-items:center;justify-content:center;margin-inline-start:auto}
 .print-option-icon img{width:100%;height:100%;object-fit:contain}
 </style>
+<meta name="theme-color" content="#101722">
 </head>
 <body>
 <header><div class="logo">СЕРЕЖНИКОВ<small>ТВОЯ ТИПОГРАФИЯ</small></div><div class="header-contact"><div><div class="header-phone">8 918 588-00-27</div><div class="header-addresses"><b>г. Ростов-на-Дону</b><br>ул. Каширская 9В, строение 1, офис 209<br>ул. Зорге 13/7, павильон 6 (рынок Привоз)</div></div><div>Калькулятор заказов</div></div></header>
@@ -1552,7 +1553,7 @@ function renderPhotos(){
   <label>Вариант печати</label>
   <div class="options">
    <label class="option"><input type="radio" name="photoMode" value="standard" onchange="photoModeChanged()"><span>Стандартные фотографии</span>${info('Готовые фиксированные размеры фотографий с ценой за штуку.')}${exampleThumbSpanHTML('examples/photos/standard','Стандартные фотографии')}</label>
-   <label class="option"><input type="radio" name="photoMode" value="wide" onchange="photoModeChanged()"><span>Широкоформатная печать на фотобумаге (не выгорают со временем)</span>${info('Печать фотографии произвольного или стандартного большого формата на фотобумаге с расчётом по площади.')}${exampleThumbSpanHTML('examples/paper/photo','Широкоформатные фотографии')}</label>
+   <label class="option"><input type="radio" name="photoMode" value="wide" onchange="photoModeChanged()"><span>Широкоформатная печать на фотобумаге</span>${info('Печать фотографии произвольного или стандартного большого формата на фотобумаге с расчётом по площади.')}${exampleThumbSpanHTML('examples/paper/photo','Широкоформатные фотографии')}</label>
   </div>
  </div>
  <div id="photoModeBox"></div>`;
@@ -2867,7 +2868,7 @@ function cardCalc(){
  }
  breakdown.innerHTML=detail;
 }
-function renderCanvas(){form.innerHTML=`<div class="inline-example-row"><div><label>Фиксированный размер ${info('Выбор стандартного готового формата картины с уже включенной стоимостью материалов и работы (деревянный каркас + холст с натяжкой).')}</label><select id="cv" onchange="canvasCalc()">${[['20×30',1700],['30×30',1850],['30×40',2050],['30×50',2100],['40×50',2400],['30×70',2700],['40×60',2800],['50×50',2800],['50×60',2950],['50×70',3250],['60×60',3400],['50×80',3650],['60×80',3800],['70×70',3850],['70×80',4050],['90×60',4050],['70×90',4200],['100×70',4600],['80×90',4600],['100×80',4750],['120×80',5000],['100×100',5400],['150×90',6100]].map(x=>`<option value="${x[1]}">${x[0]} см — ${x[1]} ₽</option>`).join('')}</select></div>${exampleThumbHTML('examples/canvas/standard','Картина на холсте')}</div><label>Количество, шт ${info('Общий тираж изготавливаемых картин.')}</label><input id="cvq" type="number" placeholder="Введите количество" min="1" oninput="canvasCalc()"><label>Постобработка</label><div class="post-example-row"><label class="option"><input type="checkbox" id="cvHook" onchange="canvasCalc()"><span>Крючок для крепежа</span>${info('Установка специального настенного крепления на тыльную сторону подрамника для удобного подвешивания картины на стену.')}</label>${exampleThumbHTML('examples/canvas/hook','Крючок для крепежа','')}</div>`;canvasCalc()}
+function renderCanvas(){form.innerHTML=`<div class="inline-example-row"><div><label>Фиксированный размер ${info('Выбор стандартного готового формата картины с уже включенной стоимостью материалов и работы (деревянный каркас + холст с натяжкой).')}</label><select id="cv" onchange="canvasCalc()">${[['20×30',1700],['30×30',1850],['30×40',2050],['30×50',2100],['40×50',2400],['30×70',2700],['40×60',2800],['50×50',2800],['50×60',2950],['50×70',3250],['60×60',3400],['50×80',3650],['60×80',3800],['70×70',3850],['70×80',4050],['90×60',4050],['70×90',4200],['100×70',4600],['80×90',4600],['100×80',4750],['120×80',5000],['100×100',5400],['150×90',6100]].map(x=>`<option value="${x[1]}">${x[0]} см — ${x[1]} ₽</option>`).join('')}</select></div>${exampleThumbHTML('examples/canvas/standard','Картина на холсте')}</div><label>Количество, шт ${info('Общий тираж изготавливаемых картин.')}</label><input id="cvq" type="number" placeholder="Введите количество" min="1" oninput="canvasCalc()"><label>Постобработка</label><label class="option canvas-hook-option"><input type="checkbox" id="cvHook" onchange="canvasCalc()"><span>Крючок для крепежа</span>${info('Установка специального настенного крепления на тыльную сторону подрамника для удобного подвешивания картины на стену.')}${exampleThumbSpanHTML('examples/canvas/hook','Крючок для крепежа','')}</label>`;canvasCalc()}
 function canvasCalc(){const q=enteredQuantity('cvq');if(!q){quantityPrompt();return;}let base=+cv.value*q;let hook=document.getElementById('cvHook')?.checked?q*50:0;let v=base+hook;lastCalcMeta={categoryId:'canvas',fixed:true,qty:q,total:v,canvasValue:cv.value,canvasSize:cv.options[cv.selectedIndex]?.text||'',hook:!!document.getElementById('cvHook')?.checked};liveTotal.textContent=R(v);breakdown.innerHTML=`Холст + подрамник · ${cv.options[cv.selectedIndex].text} · количество: <b>${q} шт</b>${hook?` · крючки: <b>${R(hook)}</b>`:''}`;}
 function selectedPostNames(){
  const names=[...document.querySelectorAll('.post:checked')].map(x=>x.dataset.name||x.parentElement?.querySelector('span')?.textContent||'').filter(Boolean);
@@ -7113,4 +7114,91 @@ body.checkout-open{overflow:hidden}
 #form .clear-choice-block .option:has(input:checked){border-color:#1685be;background:#edf8ff}
 #form .clear-choice-block .option:has(input:disabled){opacity:.55!important}
 #form .clear-choice-block .optional-explanation{color:#526071;font-size:12px;margin:5px 0}
+</style>
+<style id="mobile-dark-theme">
+html[data-theme=dark]{color-scheme:dark;--bg:#101722;--card:#182231;--text:#f0f5ff;--muted:#b2c0d4;--line:#3b4b63;--raised:#223148;--field:#101a29;--blue:#8ad4ff;--shadow:0 10px 30px #070b1455;background:var(--bg)!important;color:var(--text)}
+html[data-theme=dark] body{background:radial-gradient(ellipse at top left,#273551,transparent 35rem),var(--bg)!important;color:var(--text)!important}
+html[data-theme=dark] body::before,html[data-theme=dark] body::after{display:none}
+html[data-theme=dark] body :is(.panel,.cart,.cat,.checkout-sheet,.checkout-card,.checkout-body,.checkout-head,.checkout-chat-footer,.add-cart-dialog,.smart-search-results,.example-gallery-inner,.item,.totals,.copycenter-section,.copytable th,.copytable td,#uxCategoryNavV5,#uxBackCategoriesV11,#stickyPriceBarV6){background:var(--card)!important;color:var(--text)!important;border-color:var(--line)!important}
+html[data-theme=dark] body #form .param-block{background:var(--card)!important;color:var(--text)!important;border:1px solid var(--line)!important;box-shadow:none!important;min-inline-size:0}
+html[data-theme=dark] body #form .param-block:is(.size-block,.param-size){border-color:#38637a!important}
+html[data-theme=dark] body #form .param-block:is(.post-block,.param-post){border-color:#6b5b42!important}
+html[data-theme=dark] body #form .param-block:is(.material-block,.param-material){border-color:#614766!important}
+html[data-theme=dark] body :is(.sub,.muted,.cat span,.checkout-chat-hint,.checkout-order-info span,.cart-details,.option small,.sp-current,.sp-total,.sp-payments){color:var(--muted)!important}
+html[data-theme=dark] body :is(.note,.cut-warning){background:#322a20!important;border-color:#695538!important;color:#f2deba!important}
+html[data-theme=dark] body :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){background:var(--field)!important;color:var(--text)!important;border:1px solid #526580!important;max-width:100%!important}
+html[data-theme=dark] body :is(input,textarea)::placeholder{color:#a9b8cf!important;opacity:1}
+html[data-theme=dark] body :is(button,input,select,textarea,a):focus-visible{outline:2px solid var(--blue)!important;outline-offset:2px}
+html[data-theme=dark] body :is(.back,.btn.secondary,.checkout-secondary,.checkout-close,.checkout-payment-option,.checkout-order-item,.fabric-image-item,.fabric-choice-card,.edit-cart,.duplicate-cart,.info){background:var(--raised)!important;color:var(--text)!important;border-color:var(--line)!important}
+html[data-theme=dark] body #form :is(.option,.flag-mode-row.flag-mode-unified>.flag-mode-card){background:var(--raised)!important;color:var(--text)!important;border:1px solid #4a5d79!important;box-shadow:none!important;opacity:1!important;transform:none!important;filter:none!important}
+html[data-theme=dark] body #form :is(.option,.flag-mode-row.flag-mode-unified>.flag-mode-card):has(input:checked),html[data-theme=dark] body #form .fabric-choice>input:checked+.fabric-choice-card,html[data-theme=dark] body .checkout-payment-option:has(input:checked),html[data-theme=dark] body #cartItems .cart-editing{background:#28445d!important;color:var(--text)!important;border-color:var(--blue)!important;box-shadow:inset 0 0 0 1px var(--blue)!important}
+html[data-theme=dark] body #form .option:has(input:disabled){opacity:.52!important}
+html[data-theme=dark] body #form .option>span:not(.iwrap):not(.example-thumb):not(.print-option-icon){color:inherit!important}
+html[data-theme=dark] body #form .example-thumb{border:1px solid #566d8c!important;border-radius:10px!important;box-shadow:none!important;transform:none!important}
+html[data-theme=dark] body #uxCategoryNavV5 :is(button,.ux-nav-progress){background:var(--raised)!important;color:var(--text)!important;border-color:var(--line)!important;box-shadow:none!important}
+html[data-theme=dark] body #uxCategoryNavV5 button.ux-current{background:#28445d!important;border-color:var(--blue)!important}
+html[data-theme=dark] body #uxCategoryNavV5 button.ux-done{color:#b0f0c8!important}
+html[data-theme=dark] body #stickyPriceBarV6 .sp-price{color:var(--text)!important}
+html[data-theme=dark] body #stickyPriceBarV6 .sp-add{background:#1b774a!important;box-shadow:none!important}
+html[data-theme=dark] body #stickyPriceBarV6 .sp-cart{background:var(--raised)!important;box-shadow:none!important}
+html[data-theme=dark] body :is(a,.checkout-edit){color:var(--blue)}
+@media(max-width:700px){
+html[data-theme=dark]{scroll-padding-top:64px;scroll-padding-bottom:80px}
+html[data-theme=dark] body{padding-bottom:calc(86px + env(safe-area-inset-bottom))!important}
+html[data-theme=dark] body .wrap{width:100%!important;grid-template-columns:minmax(0,1fr)!important;margin:10px auto!important;padding:0 9px!important;gap:10px!important}
+html[data-theme=dark] body :is(.panel,.cart){position:relative!important;top:auto!important;min-width:0!important;max-width:100%!important;padding:12px!important;border-radius:15px!important}
+html[data-theme=dark] body #product h1{font-size:clamp(21px,6vw,27px)!important;line-height:1.22;overflow-wrap:break-word}
+html[data-theme=dark] body #product .sub{font-size:14px!important;line-height:1.45}
+html[data-theme=dark] body #form .param-block{padding:11px!important;margin:0 0 9px!important;border-radius:13px!important}
+html[data-theme=dark] body #form :is(.options,.material-options,.paper-material-row,.flag-mode-row.flag-mode-unified){grid-template-columns:minmax(0,1fr)!important;gap:8px!important;margin:0!important;width:100%!important}
+html[data-theme=dark] body #form :is(.option,.flag-mode-row.flag-mode-unified>.flag-mode-card){position:relative!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:48px!important;height:auto!important;margin:0!important;padding:9px!important;text-align:left!important;scale:1!important}
+html[data-theme=dark] body #form .option>input:is([type=checkbox],[type=radio]){position:static!important;inset:auto!important;display:block!important;opacity:1!important;appearance:auto!important;width:16px!important;height:16px!important;min-width:16px!important;flex:0 0 16px!important;margin:0!important;pointer-events:auto!important;transform:none!important;accent-color:#75ceff}
+html[data-theme=dark] body #form :is(.option,.flag-mode-row.flag-mode-unified>.flag-mode-card)>span:not(.iwrap):not(.example-thumb):not(.print-option-icon){position:static!important;display:block!important;flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;font-size:14px!important;line-height:1.33!important;transform:none!important;text-align:left!important}
+html[data-theme=dark] body #form .option>.iwrap{position:static!important;flex:0 0 18px!important;margin:0!important}
+html[data-theme=dark] body #form :is(.option,.flag-mode-row.flag-mode-unified>.flag-mode-card)>:is(.example-thumb,.flag-mode-img,.print-option-icon){position:static!important;inset:auto!important;flex:0 0 66px!important;width:66px!important;max-width:66px!important;min-width:0!important;height:47px!important;min-height:0!important;margin:0 0 0 auto!important;order:5!important;transform:none!important}
+html[data-theme=dark] body #form .option>.print-option-icon{flex-basis:34px!important;width:34px!important;max-width:34px!important;height:34px!important}
+html[data-theme=dark] body #form .option .example-thumb img{object-fit:contain!important}
+html[data-theme=dark] body #form .post-example-row{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;width:100%!important}
+html[data-theme=dark] body #form .post-example-row>.option{flex:1 1 0!important;width:auto!important}
+html[data-theme=dark] body #form :is(.inline-example-row,.post-example-row)>.example-thumb{position:static!important;width:65px!important;max-width:65px!important;height:48px!important;min-height:0!important;flex:0 0 65px!important;margin:0!important}
+html[data-theme=dark] body #form .inline-example-row{display:grid!important;grid-template-columns:minmax(0,1fr) 65px;gap:8px!important;align-items:end}
+html[data-theme=dark] body #form :is(input[type=number],input[type=text],select,textarea){font-size:16px!important;min-height:44px!important}
+html[data-theme=dark] body #form .row>*{min-width:0}
+html[data-theme=dark] body #form .fabric-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-theme=dark] body #cartItems .itemtop{flex-wrap:wrap;gap:6px}
+html[data-theme=dark] body #cartItems .itemtop>b{flex:1 1 130px;min-width:0}
+html[data-theme=dark] body #cartItems .cart-actions{flex:none}
+html[data-theme=dark] body #uxBackCategoriesV11{left:8px!important;top:calc(6px + env(safe-area-inset-top))!important;width:42px!important;height:42px!important;margin:0!important}
+html[data-theme=dark] body #uxCategoryNavV5{left:56px!important;right:8px!important;top:calc(6px + env(safe-area-inset-top))!important;width:auto!important;margin:0!important;padding:3px!important;justify-content:start!important;transform:none!important;overflow-x:auto!important;overflow-y:hidden!important;min-height:42px!important}
+html[data-theme=dark] body #uxCategoryNavV5 button{min-height:34px!important;font-size:12px!important}
+html[data-theme=dark] body #uxCategoryNavV5 .ux-nav-progress{display:none!important}
+html[data-theme=dark] body #stickyPriceBarV6{left:8px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:none!important;margin:0!important;transform:none!important;padding:7px!important;gap:7px!important}
+html[data-theme=dark] body #stickyPriceBarV6 .sp-main{display:flex!important;flex:1 1 0!important;flex-direction:column!important;gap:1px!important;min-width:0!important}
+html[data-theme=dark] body #stickyPriceBarV6 .sp-current{display:block!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px!important}
+html[data-theme=dark] body #stickyPriceBarV6 .sp-price{font-size:22px!important;line-height:1.15}
+html[data-theme=dark] body #stickyPriceBarV6 :is(.sp-payments,.sp-total){display:none!important}
+html[data-theme=dark] body #stickyPriceBarV6 :is(.sp-add,.sp-cart){width:45px!important;height:45px!important;min-height:45px!important;flex:0 0 45px!important}
+html[data-theme=dark] body:has(#form :is(input[type=number],input[type=text],textarea):focus) #stickyPriceBarV6{display:none!important}
+html[data-theme=dark] body .checkout-overlay{padding:0!important}
+html[data-theme=dark] body .checkout-sheet{max-height:calc(100dvh - env(safe-area-inset-top))!important}
+html[data-theme=dark] body .checkout-chat-footer{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+}
+</style>
+
+<style id="stable-canvas-hook">
+html body #form .option.canvas-hook-option{
+ display:grid!important;grid-template-columns:18px minmax(0,1fr) 20px clamp(58px,18vw,108px)!important;
+ align-items:center!important;gap:8px!important;width:100%!important;max-width:none!important;
+ min-height:66px!important;padding:9px!important;margin:0!important;transform:none!important;
+ scale:1!important;opacity:1!important;text-align:left!important;
+}
+html body #form .canvas-hook-option>#cvHook{
+ position:static!important;inset:auto!important;width:16px!important;height:16px!important;
+ margin:0!important;opacity:1!important;appearance:auto!important;pointer-events:auto!important;
+}
+html body #form .canvas-hook-option>.example-thumb{
+ position:static!important;inset:auto!important;grid-column:4!important;width:100%!important;
+ max-width:none!important;min-width:0!important;height:48px!important;min-height:0!important;
+ margin:0!important;transform:none!important;
+}
 </style>
