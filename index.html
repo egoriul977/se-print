@@ -164,10 +164,8 @@ input,select{width:100%;padding:12px;border:1px solid #d9dde5;border-radius:10px
 
 </section>
 </main>
-<aside class="cart"><h2>🛒 Корзина</h2><div id="cartItems" class="empty">Пока заказов нет.</div><div class="carttotals">
-  <div class="carttotal cash"><span>За наличные</span><span id="grandCash">0 ₽</span></div>
-  <div class="carttotal"><span>Картой (переводом)</span><span id="grandCard">0 ₽</span></div>
-  <div class="carttotal"><span>Оплата по счёту с договором</span><span id="grandInvoice">0 ₽</span></div>
+<aside class="cart"><h2>🛒 Корзина</h2><div id="cartItems" class="empty">Пока заказов нет.</div><div class="order-estimate">
+  <div id="cartPriceGuide"></div>
 </div>
 <button type="button" class="checkout-start-btn" id="checkoutStartBtn" onclick="openCheckout()" disabled>
   <span class="checkout-start-icon">✓</span>
@@ -213,19 +211,19 @@ const products=[
 {id:'vinyl',icon:'🏷️',name:'Наклейки печатные виниловые',desc:'Полноцветная печать на самоклеющейся виниловой пленке с высоким разрешением.',opts:[
 ['Стандартная плёнка','vStd','Качественный винил для универсального применения внутри помещений, на улице на автомобилях и т.д..'],
 ['Бюджетная плёнка','vBudget','Экономичный вариант самоклеящейся пленки для кратковременных рекламных кампаний или этикеток на продукцию.'],
-['Самоклеящаяся перфорированная','vPerf','Специальная сетчатая пленка, которая пропускает свет с одной стороны (часто используется для оклейки витрин и автостекол).'],
-['Самоклеящаяся плёнка 1440 точек (повышенное качество для мелких наклеек)','v1440','Полноцветная печать ультравысокого разрешения (для мелких наклеек, где размер текста меньше 3мм в высоту).'],
-['Изображение с КЛЕЙКОЙ стороны','vGlue','Печать на пленке для монтажа с внутренней стороны стекла, а изображение будет снаружи.'],
-['Печать на светоотражающей плёнке','vReflectPrint','Светоотражающая виниловая плёнка. Тариф стандартной печатной плёнки + 750 ₽/м².']
+['Перфорированная плёнка','vPerf','Специальная сетчатая пленка, которая пропускает свет с одной стороны (часто используется для оклейки витрин и автостекол).'],
+['Плёнка с печатью 1440 dpi','v1440','Полноцветная печать ультравысокого разрешения (для мелких наклеек, где размер текста меньше 3мм в высоту).'],
+['Печать с клеевой стороны','vGlue','Печать на пленке для монтажа с внутренней стороны стекла, а изображение будет снаружи.'],
+['Светоотражающая плёнка','vReflectPrint','Светоотражающая виниловая плёнка. Тариф стандартной печатной плёнки + 750 ₽/м².']
 ],post:['Фигурная резка по контуру плоттером','Ламинация','Резка прямоугольная (поштучно)','Монтажная плёнка']},
 {id:'plotter',icon:'✂️',name:'Наклейки одноцветные без фона (плоттерные)',desc:'Вырезание контура из пленки без печатного фона — идеально для надписей и силуэтов.',opts:[
 ['Белая плёнка','plotterWhite','Стандартная белая виниловая плёнка для контрастных надписей и силуэтов.'],
 ['Цветная плёнка','plotterColor','Широкий ассортимент ярких базовых оттенков винила для интерьерного и наружного применения.'],
-['Плёнка цветная ЕВРОПА','plotterEuro','Высококачественная европейская виниловая плёнка с повышенной долговечностью и стабильностью цвета.'],
-['Серебряная плёнка хромированная','plotterSilver','Хромированная серебряная плёнка с зеркальным металлическим эффектом.'],
-['Золотая плёнка хромированная','plotterGold','Хромированная золотая плёнка с зеркальным металлическим эффектом.'],
+['Цветная плёнка (Европа)','plotterEuro','Высококачественная европейская виниловая плёнка с повышенной долговечностью и стабильностью цвета.'],
+['Серебро (хром)','plotterSilver','Хромированная серебряная плёнка с зеркальным металлическим эффектом.'],
+['Золото (хром)','plotterGold','Хромированная золотая плёнка с зеркальным металлическим эффектом.'],
 ['Голографическая плёнка','plotterHolo','Плёнка с голографическим переливающимся эффектом.'],
-['Светонакопительная плёнка (светится в темноте)','plotterGlow','Плёнка, которая накапливает свет и светится в темноте.'],
+['Светонакопительная плёнка','plotterGlow','Плёнка, которая накапливает свет и светится в темноте.'],
 ['Светоотражающая плёнка белая','plotterReflect','Белая светоотражающая плёнка для заметности при направленном освещении.']
 ],post:[]},
 {id:'flag',icon:'',name:'Печать флагов',desc:'Изготовление флагов на специальной ткани, устойчивой к выцветанию.',opts:[['Флаговая ткань стандарт (немного полупрозрачная, лёгкая)','flagStd','Лёгкая флаговая ткань, немного полупрозрачная.'],['Флаговая ткань с прослойкой (прошивается дополнительный слой, флаг непрозрачный, более плотный)','flagBlock','Плотный непрозрачный вариант: прошивается дополнительный слой ткани.']],post:['Пошив флага по периметру','Люверсы по одной из сторон']},
@@ -240,7 +238,7 @@ const products=[
 {id:'magnets',icon:'🧲',name:'Магниты',desc:'Магнитные наклейки и изделия из гибкого магнитного материала.',opts:[
 ['Магнит 0,4 мм','p3twoMag','Гибкий магнит толщиной 0,4 мм.'],
 ['Магнит 0,75 мм','p5Mag','Утолщенный магнит толщиной 0,75 мм.']
-],post:['Прямоугольная форма магнитов','Фигурная резка по контуру','Ламинация']},
+],post:['Ламинация']},
 {id:'photos',icon:'📷',name:'Печать фотографий',desc:'Печать фотографий: стандартные фотокарточки и широкоформатная печать на фотобумаге.',opts:[['Фотобумага глянец','photo','Плотная глянцевая фотобумага для ярких, насыщенных фотографий и изображений, любые размеры.']],post:['Ламинация']},
 {id:'paper',icon:'📄',name:'Постеры / плакаты',desc:'Широкоформатная печать постеров и изображений на постерной бумаге.',opts:[
 ['Постерная бумага','poster','Специализированная бумага с матовым покрытием для интерьерной рекламы, афиш и постеров.']
@@ -313,9 +311,7 @@ const pdesc=document.getElementById('pdesc');
 const fixedBox=document.getElementById('fixedBox');
 const form=document.getElementById('form');
 const cartItems=document.getElementById('cartItems');
-const grandCash=document.getElementById('grandCash');
-const grandCard=document.getElementById('grandCard');
-const grandInvoice=document.getElementById('grandInvoice');
+const cartPriceGuide=document.getElementById('cartPriceGuide');
 const liveTotal=document.getElementById('liveTotal');
 const breakdown=document.getElementById('breakdown');
 const CART_STORAGE_KEY='se-print:cart:v1';
@@ -528,16 +524,37 @@ function openProduct(id){
 
 
 
+const stickerTypes=[
+ ['vinyl','Цветные наклейки на плёнке','Для фото, иллюстраций и цветных логотипов','examples/vinyl/standard-print'],
+ ['plotter','Одноцветные надписи и силуэты','Вырезаются из плёнки по форме, без фона','examples/plotter/color'],
+ ['paper','Наклейки на бумаге','Для этикеток и упаковки','examples/cards/leaflet-115']
+];
+function choiceThumbnail(folder,title){
+ const [src]=exampleFiles(folder,title);
+ if(!src)return '';
+ return `<button type="button" class="compact-zoom" data-folder="${folder}"
+   aria-label="Увеличить фото: ${escapeCartText(title).replace(/"/g,'&quot;')}"
+   data-title="${escapeCartText(title).replace(/"/g,'&quot;')}" onclick="openExampleGallery(this.dataset.folder,this.dataset.title,this)">
+   <img class="compact-choice-image" src="${src}" alt="" decoding="async">
+   <span class="compact-zoom-mark" aria-hidden="true">+</span>
+ </button>`;
+}
+function illustratedChoice(input,title,folder,help=''){
+ return `<div class="illustrated-choice">
+   <label class="compact-choice">${input}<span>${title}${help?`<small>${help}</small>`:''}</span></label>
+   ${choiceThumbnail(folder,title)}
+ </div>`;
+}
 function stickerHubMarkup(selected=''){
  return `
-  <div class="param-block material-block sticker-main-choice" data-step="stickerType" data-step-label="Тип наклеек">
-    <label>Тип наклеек</label>
-    <div class="options">
-      <label class="option"><input type="radio" name="stickerKind" value="vinyl" ${selected==='vinyl'?'checked':''} onchange="selectStickerType('vinyl')"><span>Печатные виниловые</span></label>
-      <label class="option"><input type="radio" name="stickerKind" value="plotter" ${selected==='plotter'?'checked':''} onchange="selectStickerType('plotter')"><span>Одноцветные виниловые без фона</span></label>
-      <label class="option"><input type="radio" name="stickerKind" value="paper" ${selected==='paper'?'checked':''} onchange="selectStickerType('paper')"><span>Бумажные наклейки</span></label>
+  <fieldset class="param-block material-block sticker-main-choice compact-choice-block" data-step="stickerType" data-step-label="Тип наклеек">
+    <legend>Тип наклеек</legend>
+    <div class="compact-choice-grid">
+      ${stickerTypes.map(([id,title,help,folder])=>illustratedChoice(
+        `<input type="radio" name="stickerKind" value="${id}" ${selected===id?'checked':''} onchange="selectStickerType('${id}')">`,
+        title,folder,help)).join('')}
     </div>
-  </div>`;
+  </fieldset>`;
 }
 
 function renderStickerHub(){
@@ -560,7 +577,7 @@ function selectStickerType(kind){
  const hub=products.find(p=>p.id==='stickers');
 
  if(kind==='paper'){
-   current={id:'paperStickers',icon:'🏷️',name:'Наклейки — бумажные',desc:'Полноцветная печать на самоклеящейся бумаге A4.',opts:[],post:[]};
+   current={id:'paperStickers',icon:'🏷️',name:'Наклейки на бумаге',desc:'Полноцветная печать на самоклеящейся бумаге.',opts:[],post:[]};
    renderPaperStickers();
    const inner=form.innerHTML;
    form.innerHTML=stickerHubMarkup('paper')+`<div id="stickerChildForm">${inner}</div>`;
@@ -569,7 +586,7 @@ function selectStickerType(kind){
  }else{
    const child=products.find(p=>p.id===kind);
    if(!child)return;
-   current={...child,name:kind==='vinyl'?'Наклейки — печатные виниловые':'Наклейки — одноцветные виниловые без фона'};
+   current={...child,name:stickerTypes.find(([id])=>id===kind)[1]};
    renderGenericForm();
    const inner=form.innerHTML;
    form.innerHTML=stickerHubMarkup(kind)+`<div id="stickerChildForm">${inner}</div>`;
@@ -605,6 +622,7 @@ function renderPaperStickers(){
       <div><label>Ширина, см</label><input id="paperStickerW" type="number" min="0.5" step="0.1" placeholder="Введите ширину" oninput="paperStickerCalc()"></div>
       <div><label>Высота, см</label><input id="paperStickerH" type="number" min="0.5" step="0.1" placeholder="Введите высоту" oninput="paperStickerCalc()"></div>
     </div>
+    <p id="paperSizeNotice" role="status" hidden></p>
   </div>
 
   <div class="param-block qty-block paper-sticker-qty">
@@ -612,10 +630,7 @@ function renderPaperStickers(){
     <input id="paperStickerQty" type="number" min="1" step="1" placeholder="Введите количество" oninput="paperStickerCalc()">
   </div>
 
-  <div class="param-block post-block optional-post paper-sticker-cut-info">
-    <label>Порезка</label>
-    <div class="note">Резка на плоттере: 1–10 листов — 50 ₽/лист, 11–20 — 40 ₽/лист, от 21 — 30 ₽/лист. Формат А3 — без резки.</div>
-  </div>`;
+`;
  lastCalcMeta=null;
  liveTotal.textContent='0 ₽';
  breakdown.textContent='Укажите размер и количество наклеек.';
@@ -635,29 +650,32 @@ function paperStickerCutRate(sheets){
 }
 
 function paperStickerCalc(){
- const w=+document.getElementById('paperStickerW')?.value||0;
- const h=+document.getElementById('paperStickerH')?.value||0;
- const raw=String(document.getElementById('paperStickerQty')?.value||'').trim();
- const qty=+raw||0;
-
- if(w<=0||h<=0){
-   lastCalcMeta=null;liveTotal.textContent='0 ₽';
-   breakdown.textContent='Укажите размер наклейки.';
-   return;
- }
- if(!raw||qty<1){
-   lastCalcMeta=null;liveTotal.textContent='0 ₽';
-   breakdown.textContent='Укажите количество наклеек.';
-   return;
- }
-
+ const width=document.getElementById('paperStickerW');
+ const height=document.getElementById('paperStickerH');
+ const quantity=document.getElementById('paperStickerQty');
+ const w=Number(width.value),h=Number(height.value),qty=Number(quantity.value);
+ const notice=document.getElementById('paperSizeNotice');
  const perSheet=paperStickerImposition(w,h);
- if(perSheet<1){
-   lastCalcMeta=null;liveTotal.textContent='Нет цены';
-   breakdown.textContent='Этот размер не помещается на лист SRA3.';
-   return;
+ const oversized=w>0&&h>0&&perSheet<1;
+ let message='',field;
+ if(oversized){
+   message='Максимальный размер бумажной наклейки — 32 × 45 см или 45 × 32 см. Для большего размера обратитесь к менеджеру.';
+   field=w>=h?width:height;
+ }else if(w<0.5||h<0.5){
+   message='Укажите ширину и высоту от 0,5 см.';
+   field=w<0.5?width:height;
+ }else if(!Number.isSafeInteger(qty)||qty<1){
+   message='Введите целое количество наклеек от 1 шт.';
+   field=quantity;
  }
-
+ notice.textContent=oversized||field?.value?message:'';
+ notice.hidden=!notice.textContent;
+ if(message){
+   lastCalcMeta=null;
+   liveTotal.textContent=oversized?'По запросу':'0 ₽';
+   breakdown.textContent=message;
+   return {ok:false,msg:message,el:field};
+ }
  const sheets=Math.ceil(qty/perSheet);
  const printRate=paperStickerPrintRate(sheets);
  const printCost=sheets*printRate;
@@ -678,7 +696,8 @@ function paperStickerCalc(){
  };
 
  liveTotal.textContent=R(total);
- breakdown.innerHTML=`${w} × ${h} см · ${qty} шт. · помещается ${perSheet} шт. на лист · нужно ${sheets} лист. · печать ${R(printCost)}${cutCost?` · порезка ${R(cutCost)}`:''} · <b>Итого ${R(total)}</b>`;
+ breakdown.textContent=`${w} × ${h} см · ${qty} шт.`;
+ return {ok:true};
 }
 
 function enteredQuantity(id){
@@ -2106,7 +2125,19 @@ function renderGenericForm(){
  const paperPhotoSelected=current.id==='paper' && (current.opts?.[0]?.[1]==='photo');
  const formats=isFabricFormat?{A4:[21,29.7],A3:[29.7,42],'30×10 см':[30,10],'10×10 см':[10,10]}:(paperPhotoSelected?{'А6 (10×15 см)':[10,15],A5:[14.8,21],A4:[21,29.7],A3:[29.7,42],A2:[42,59.4],A1:[59.4,84.1],A0:[84.1,118.9]}:{A5:[14.8,21],A4:[21,29.7],A3:[29.7,42],A2:[42,59.4],A1:[59.4,84.1],A0:[84.1,118.9]});
  const formatOptions=(paperPhotoSelected?'':`<option value="" selected disabled>Выберите размер</option>`)+Object.entries(formats).map(([k,v],i)=>`<option value="${k}" ${paperPhotoSelected&&i===0?'selected':''}>${k}${k.startsWith('А6')?' — стандартный размер фотографий для фотоальбома':' — '+v[0]+' × '+v[1]+' см'}</option>`).join('');
- form.innerHTML=`<div class="param-block material-block"><label>${isPaperFormat?'Материал':'Тип печати / материал'}</label><div class="${isPaperFormat?'paper-material-row':'options material-options'}">${current.opts.map((o,i)=>`<label class="option"><input type="radio" name="mat" value="${o[1]}" onchange="matChanged()"><span>${o[0]}</span>${info(o[2])}</label>`).join('')}</div></div>
+ const stickerFilm=current.id==='plotter'||current.id==='vinyl';
+ const materialOptions=stickerFilm
+   ?`<fieldset class="param-block material-block compact-choice-block">
+      <legend>Плёнка для наклеек</legend>
+      <div class="compact-choice-grid">
+        ${current.opts.map(([title,id])=>illustratedChoice(
+          `<input type="radio" name="mat" value="${id}" onchange="matChanged()">`,
+          title,`examples/${current.id}/${id}`)).join('')}
+      </div>
+      <p id="stickerFilmHint" class="compact-choice-hint"></p>
+    </fieldset>`
+   :`<div class="param-block material-block"><label>${isPaperFormat?'Материал':'Тип печати / материал'}</label><div class="${isPaperFormat?'paper-material-row':'options material-options'}">${current.opts.map((o,i)=>`<label class="option"><input type="radio" name="mat" value="${o[1]}" onchange="matChanged()"><span>${o[0]}</span>${info(o[2])}</label>`).join('')}</div></div>`;
+ form.innerHTML=`${materialOptions}
  ${(isPaperFormat||isFabricFormat)?`<div class="param-block size-block"><label>Размер печати ${info(isFabricFormat?'Можно выбрать стандартный размер А4, А3, 30×10 см (надпись на спину) или 10×10 см (логотип на грудь), либо ввести произвольный размер.':'Можно выбрать готовый формат А5, А4, А3, А2, А1 или А0 либо ввести произвольные размеры вручную.')}</label><div class="options" style="margin-bottom:10px"><label class="option"><input type="radio" name="paperSizeMode" value="format" onchange="paperSizeModeChange()"><span>Выбрать стандартный размер</span></label><label class="option"><input type="radio" name="paperSizeMode" value="custom" onchange="paperSizeModeChange()"><span>Ввести размеры вручную</span></label></div><div id="paperFormatBox" style="${isPaperFormat?'display:none':''}"><label>Стандартный размер</label><select id="paperFormat" onchange="paperFormatChange()">${formatOptions}</select>${isFabricFormat?'<div id="fabricSizeExample" class="fabric-size-example"></div>':''}<div class="muted" style="margin-top:7px">${isFabricFormat?'А4, А3, 30×10 см — надпись на спину, 10×10 см — логотип на грудь.':'А5, А4, А3, А2, А1 и А0. Размеры указаны в сантиметрах.'}</div></div><div id="paperCustomBox" style="display:none"><div class="row"><div><label>Ширина, см ${info(widthTip)}</label><input id="w" class="size-input" type="number" min="0.1" step="0.1" placeholder="введите ширину изделия" oninput="recalc()"></div><div><label>Высота, см ${info(heightTip)}</label><input id="h" class="size-input" type="number" min="0.1" step="0.1" placeholder="введите высоту изделия" oninput="recalc()"></div></div></div></div>`:`<div class="param-block size-block"><label>Размер изделия</label><div class="row"><div><label>Ширина, см ${info(widthTip)}</label><input id="w" class="size-input" type="number" min="0.1" step="0.1" placeholder="введите ширину изделия" oninput="recalc()"></div><div><label>Высота, см ${info(heightTip)}</label><input id="h" class="size-input" type="number" min="0.1" step="0.1" placeholder="введите высоту изделия" oninput="recalc()"></div></div></div>`}
  <div class="param-block qty-block"><label>Количество, шт ${info(qtyTip)}</label><input id="qty" type="number" min="1" step="1" placeholder="Введите количество" oninput="recalc()"></div><div id="postArea"></div>`;
  renderPostArea();
@@ -2165,21 +2196,17 @@ function renderPostArea(){
  }
  if(current.id==='magnets'){
    box.innerHTML=`
-    <fieldset class="param-block post-block optional-post clear-choice-block">
-      <legend>Форма и резка магнитов</legend>
-      <div class="options">
-
-        <label class="option clear-choice"><input type="checkbox" name="magnetCut" class="post" data-name="Прямоугольная форма магнитов" onchange="chooseExclusiveFinish(this,recalc)"><span>Прямоугольная резка</span></label>
-        <label class="option clear-choice"><input type="checkbox" name="magnetCut" class="post" data-name="Фигурная резка по контуру" onchange="chooseExclusiveFinish(this,recalc)"><span>Фигурная резка</span>${exampleThumbSpanHTML('examples/plastic/magnet-plotter-cut','Фигурная резка магнитов')}</label>
-      </div>
-    </fieldset>
+    <p class="included-magnet-cut">Контурная резка учтена в расчёте.</p>
     <fieldset class="param-block post-block optional-post clear-choice-block"><legend>Дополнительно</legend>
       <label class="option clear-choice"><input type="checkbox" id="magnetLam" class="post" data-name="Ламинация" onchange="recalc()"><span>Добавить ламинацию</span>${exampleThumbSpanHTML('examples/vinyl/lamination','Защитная ламинация')}</label>
     </fieldset>`;
    return;
  }
  if(current.id==='banner' && posts.length){
-   box.innerHTML=`<div class="param-block post-block optional-post clear-choice-block"><label>Обработка баннера <small>Можно выбрать один вариант</small></label><div class="options">${posts.map(x=>`<label class="option"><input type="checkbox" name="bannerPost" class="post" data-name="${x}" onchange="chooseExclusiveFinish(this,bannerPostChanged)"><span>${x}</span>${info(postTip(x))}</label>`).join('')}</div><div id="bannerGrommetStep" style="display:none;margin-top:12px"><label>Шаг установки люверсов ${info('Расстояние между соседними люверсами. Стандартный и самый распространённый вариант — каждые 30 см.')}</label><select id="bannerGrommetStepSelect" onchange="recalc()"><option value="15">Каждые 15 см</option><option value="20">Каждые 20 см</option><option value="30" selected>Каждые 30 см — стандарт</option></select></div></div>`;
+   const bannerPhotos={'Люверсы':'grommets','Проклейка краёв':'edge-gluing','Резка в контур':'contour-cut'};
+   box.innerHTML=`<div class="param-block post-block optional-post clear-choice-block"><label>Обработка баннера <small>Можно выбрать один вариант</small></label><div class="banner-finishes">${posts.map(x=>illustratedChoice(
+     `<input type="checkbox" name="bannerPost" class="post" data-name="${x}" onchange="chooseExclusiveFinish(this,bannerPostChanged)">`,
+     x,`examples/banner/${bannerPhotos[x]}`)).join('')}</div><div id="bannerGrommetStep" style="display:none;margin-top:12px"><label>Шаг установки люверсов ${info('Расстояние между соседними люверсами. Стандартный и самый распространённый вариант — каждые 30 см.')}</label><select id="bannerGrommetStepSelect" onchange="recalc()"><option value="15">Каждые 15 см</option><option value="20">Каждые 20 см</option><option value="30" selected>Каждые 30 см — стандарт</option></select></div></div>`;
  }else{
    box.innerHTML=posts.length?`<div class="param-block post-block optional-post"><label>Постобработка</label>${cutWarning}<div class="options">${posts.map(x=>{const option=`<label class="option"><input type="checkbox" name="postChoice" class="post" data-name="${x}" onchange="chooseExclusiveFinish(this,recalc)"><span>${x}</span>${info(postTip(x))}</label>`;if(current.id==='vinyl'){const slug=x.includes('Контурная')?'contour-cut':x.includes('Ламинация')?'lamination':x.includes('прямоугольная')?'rect-cut':'mounting-film';return `<div class="post-example-row">${option}${exampleThumbHTML(`examples/vinyl/${slug}`,x,'')}</div>`;}if((current.id==='plastic'||current.id==='magnets') && (x.includes('Нанесение скотча')||x.includes('Резка прямоугольная')||x.includes('Прямоугольная форма магнитов')||x.includes('Фигурная резка'))){const slug=x.includes('скотча')?'tape':(x.includes('прямоугольная')||x.includes('Прямоугольная форма магнитов'))?'rect-cut':'contour-cut';return `<div class="post-example-row">${option}${exampleThumbHTML(`examples/plastic/${slug}`,x,'')}</div>`;}
 if(current.id==='flag' && (x.includes('Пошив')||x.includes('Люверсы'))){const slug=x.includes('Пошив')?'perimeter-sewing':'grommets';return `<div class="post-example-row">${option}${exampleThumbHTML(`examples/flag/${slug}`,x,'')}</div>`;}
@@ -2307,7 +2334,7 @@ function decorateExampleOptions(){
      opt.insertAdjacentHTML('beforeend',exampleThumbSpanHTML(folder,title));
  }
 }
-function openExampleGallery(folder,title){
+function openExampleGallery(folder,title,trigger=document.activeElement){
  const sources=exampleFiles(folder,title);
  if(!sources.length)return;
  document.querySelector('.example-gallery')?.remove();
@@ -2318,7 +2345,22 @@ function openExampleGallery(folder,title){
  inner.setAttribute('role','dialog');
  inner.setAttribute('aria-label',title);
  ov.append(inner);
- const close=()=>{ov.remove();document.body.classList.remove('gallery-is-open');};
+ const close=()=>{
+   ov.remove();
+   document.body.classList.remove('gallery-is-open');
+   trigger?.focus();
+ };
+ const closeButton=document.createElement('button');
+ closeButton.type='button';
+ closeButton.className='example-gallery-close';
+ closeButton.setAttribute('aria-label','Закрыть фото');
+ closeButton.textContent='×';
+ closeButton.addEventListener('click',close);
+ inner.append(closeButton);
+ ov.addEventListener('keydown',event=>{
+   if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close();}
+   if(event.key==='Tab'){event.preventDefault();closeButton.focus();}
+ });
  ov.addEventListener('click',close);
  inner.addEventListener('click',e=>e.stopPropagation());
  for(const src of sources){
@@ -2333,6 +2375,7 @@ function openExampleGallery(folder,title){
  }
  document.body.append(ov);
  document.body.classList.add('gallery-is-open');
+ closeButton.focus();
 }
 
 function exampleKeyFromOption(opt,index){
@@ -2343,7 +2386,7 @@ function exampleKeyFromOption(opt,index){
 function resolveExampleFolder(folder,title=''){
  const map={
   'examples/banner/banner440':'examples/banner/440gsm','examples/banner/banner280':'examples/banner/budget','examples/banner/bannerMesh':'examples/banner/mesh',
-  'examples/vinyl/vReflectPrint':'examples/vinyl/reflective','examples/vinyl/vStd':'examples/vinyl/standard-print','examples/vinyl/vBudget':'examples/vinyl/budget-film','examples/vinyl/vPerf':'examples/vinyl/perforated','examples/vinyl/v1440':'examples/vinyl/1440dpi','examples/vinyl/vGlue':'examples/vinyl/front-side',
+  'examples/vinyl/vReflectPrint':'examples/plotter/reflective','examples/vinyl/vStd':'examples/vinyl/standard-print','examples/vinyl/vBudget':'examples/vinyl/budget-film','examples/vinyl/vPerf':'examples/vinyl/perforated','examples/vinyl/v1440':'examples/vinyl/1440dpi','examples/vinyl/vGlue':'examples/vinyl/front-side',
   'examples/plotter/plotterWhite':'examples/plotter/white','examples/plotter/plotterColor':'examples/plotter/color','examples/plotter/plotterEuro':'examples/plotter/color','examples/plotter/plotterSilver':'examples/plotter/silver','examples/plotter/plotterGold':'examples/plotter/gold','examples/plotter/plotterHolo':'examples/plotter/holographic','examples/plotter/plotterGlow':'examples/plotter/glow','examples/plotter/plotterReflect':'examples/plotter/reflective',
   'examples/flag/flagStd':'examples/flag/standard-fabric','examples/flag/flagBlock':'examples/flag/blackout','examples/fabric/sizeA4':'examples/fabric/size-a4','examples/fabric/sizeA3':'examples/fabric/size-a3','examples/fabric/size30x10':'examples/fabric/size-30x10','examples/fabric/size10x10':'examples/fabric/size-10x10',
   'examples/fabric/fabWhite':'examples/fabric/white','examples/fabric/fabColor':'examples/fabric/solid-color','examples/fabric/fabFull':'examples/fabric/full-color',
@@ -2397,10 +2440,11 @@ function priceFor(id,a){
  // Сначала определяем диапазон по ОБЩЕЙ площади всего заказа, затем умножаем тариф на общую площадь.
  if(id==='p3twoMag')id='p3two'; if(id==='p5Mag')id='p5';
  if(id==='plotterWhite'||id==='plotterColor'||id==='plotterEuro'||id==='plotterMetal'||id==='plotterSilver'||id==='plotterGold'||id==='plotterHolo'||id==='plotterGlow'||id==='plotterReflect'){
+   // Специальные плёнки используют общую тарифную строку из прайса.
    const rows=plotterTariffs[id] || plotterTariffs.plotterMetal;
    const r=rows?.find(x=>a>=x[0]-1e-9 && a<=x[1]+1e-9);
    if(r){
-     const labels=['<0,25','0,25–0,30','0,301–0,35','0,3501–0,5','0,501–1','1,001–2','2,001–5','5,001–15','>15–20','>20–30','>30–40','>40'];
+     const labels=['≤0,25','>0,25–0,30','>0,30–0,35','>0,35–0,50','>0,50–1','>1–2','>2–5','>5–15','>15–20','>20–30','>30–40','>40'];
      const idx=rows.indexOf(r);
      return {price:r[2],band:labels[idx]+' м²',model:'per_m2',setup:r[3]||0};
    }
@@ -2430,6 +2474,10 @@ function contourCutRate(pricingArea){
  return pricingArea<=.5?1540:pricingArea<=1?1540:pricingArea<=2?1250:pricingArea<=5?1100:pricingArea<=15?600:pricingArea<=20?270:pricingArea<=30?200:pricingArea<=40?150:250;
 }
 
+const MAGNET_CONTOUR_CUT='Контурная резка';
+function magnetPostNames(names=[]){
+ return [MAGNET_CONTOUR_CUT,...names.filter(name=>name.includes('Ламинация'))];
+}
 function calcAreaPosition(meta,pricingArea=meta.area,launchOverride=null){
  if(meta?.categoryId==='plastic'&&meta?.plasticConfig){
    const pf=plasticDerivedRate(pricingArea,String(meta.thickness),meta.sides,!!meta.laminated);
@@ -2452,7 +2500,8 @@ function calcAreaPosition(meta,pricingArea=meta.area,launchOverride=null){
  const launch=launchOverride==null?(pf.setup||0):launchOverride;
  const printCost=(pf.price||0)*itemArea;
  let extras=0; const details=[];
- const posts=meta.postNames||[];
+ const isMagnet=['p3twoMag','p5Mag'].includes(meta.matId);
+ const posts=isMagnet?magnetPostNames(meta.postNames):meta.postNames||[];
  posts.forEach(n=>{
    if(n.includes('Люверсы по одной')){
      const e=100*q; extras+=e; details.push(`${n}: ${R(e)} (${q} флагов × 100 ₽)`);
@@ -2466,7 +2515,7 @@ function calcAreaPosition(meta,pricingArea=meta.area,launchOverride=null){
      const e=Math.ceil(perimeter*q); extras+=e;details.push(`${n}: ${R(e)} (1 см = 1 ₽)`);
    }else if(['banner440','banner280','bannerMesh'].includes(meta.matId) && n.includes('Резка')){
      const meters=perimeter*q/100,e=meters*50;extras+=e;details.push(`${n}: ${R(e)} (${meters.toFixed(2)} пог. м × 50 ₽)`);
-   }else if(n.includes('Фигурная')&&(meta.matId==='p3twoMag'||meta.matId==='p5Mag')){
+   }else if(isMagnet && n===MAGNET_CONTOUR_CUT){
      extras+=80;details.push(`${n}: 80 ₽`);
    }else if(/контур/i.test(n)){
      const rate=contourCutRate(pricingArea);
@@ -2476,7 +2525,7 @@ function calcAreaPosition(meta,pricingArea=meta.area,launchOverride=null){
    }else if(n.includes('Ламинация')){
      const rate=pricingArea<=.5?800:pricingArea<=1?442:pricingArea<=2?403:pricingArea<=5?380:pricingArea<=15?260:pricingArea<=20?351:325;
      const e=rate*itemArea;extras+=e;details.push(`${n}: ${R(e)} (${R(rate)} ₽/м²)`);
-   }else if(n.includes('Резка прямоугольная')||n.includes('Прямоугольная форма магнитов')){
+   }else if(n.includes('Резка прямоугольная')){
      const meters=perimeter*q/100,e=meters*50;extras+=e;details.push(`${n}: ${R(e)} (${meters.toFixed(2)} пог. м × 50 ₽)`);
    }else if(n.includes('Пошив')){
      const meters=perimeter*q/100,e=Math.max(500,meters*80);extras+=e;details.push(`${n}: ${R(e)} (${meters.toFixed(2)} пог. м × 80 ₽, минимум 500 ₽)`);
@@ -2488,12 +2537,26 @@ function calcAreaPosition(meta,pricingArea=meta.area,launchOverride=null){
 }
 
 function recalc(){
+ if(current?.id==='paperStickers')return paperStickerCalc();
+ const filmHint=document.getElementById('stickerFilmHint');
+ if(filmHint){
+   const id=form.querySelector('input[name=mat]:checked')?.value;
+   const descriptions={
+     vStd:'Универсальная плёнка для помещений и улицы.',
+     vBudget:'Для краткосрочных акций и этикеток.',
+     vPerf:'Для витрин и стекла, когда важно пропускать свет.',
+     v1440:'Печать с высоким разрешением для мелких деталей.',
+     vGlue:'Для монтажа изнутри стекла. Изображение видно снаружи.',
+     vReflectPrint:'Отражает свет при направленном освещении.'
+   };
+   filmHint.textContent=descriptions[id]||current.opts.find(option=>option[1]===id)?.[2]||'Выберите плёнку. Фото можно увеличить.';
+ }
  if(!current||current.id==='cards'||current.id==='canvas'){lastCalcMeta=null;return;}
  if(current.id==='paper' && !document.querySelector('input[name="paperSizeMode"]:checked')){lastCalcMeta=null;liveTotal.textContent='0 ₽';breakdown.textContent='Выберите стандартный размер или ввод размеров вручную.';return;}
  const mat=document.querySelector('select#matSelect')?.value || document.querySelector('input[name=mat]:checked')?.value;
  const qtyEl=document.getElementById('qty'), qtyRaw=String(qtyEl?.value||'').trim();
  if(!qtyRaw){lastCalcMeta=null;liveTotal.textContent='0 ₽';breakdown.textContent='Укажите количество.';return;}
- const q=+qtyRaw;if(!Number.isFinite(q)||q<1){lastCalcMeta=null;liveTotal.textContent='0 ₽';breakdown.textContent='Укажите корректное количество.';return;}
+ const q=+qtyRaw;if(!Number.isSafeInteger(q)||q<1){lastCalcMeta=null;liveTotal.textContent='0 ₽';breakdown.textContent='Укажите целое количество изделий.';return;}
  const w=+document.getElementById('w')?.value||0,h=+document.getElementById('h')?.value||0;
  if(w<=0||h<=0){lastCalcMeta=null;liveTotal.textContent='0 ₽';breakdown.textContent='Укажите размер.';return;}
  const unitArea=w*h/10000,a=unitArea*q;
@@ -2644,13 +2707,14 @@ function renderCardForm(){
       <option value="3000">3000 шт</option><option value="4000">4000 шт</option><option value="5000">5000 шт</option>
     </select>
    </div>
-   <fieldset class="param-block post-block clear-choice-block">
+   <fieldset class="param-block post-block compact-choice-block">
     <legend>Сгибы листовки</legend>
-    <div class="options">
-      <label class="option clear-choice"><input type="radio" name="leafCrease" value="0" onchange="cardCalc()"><span>Без сгиба<small>Доплаты нет</small></span></label>
-      <label class="option clear-choice"><input type="radio" name="leafCrease" value="1" onchange="cardCalc()"><span>Один сгиб · буклет</span></label>
-      <label class="option clear-choice"><input type="radio" name="leafCrease" value="2" onchange="cardCalc()"><span>Два сгиба · лифлет</span></label>
+    <div class="compact-choice-grid fold-choices">
+      ${illustratedChoice('<input type="radio" name="leafCrease" value="0" checked onchange="cardCalc()">','Без сгиба','examples/cards/leaflet-115','Листовка')}
+      ${illustratedChoice('<input type="radio" name="leafCrease" value="1" onchange="cardCalc()">','1 сгиб','examples/cards/booklet','Буклет')}
+      ${illustratedChoice('<input type="radio" name="leafCrease" value="2" onchange="cardCalc()">','2 сгиба','examples/cards/leaflet-2fold','Лифлет')}
     </div>
+    <p class="compact-choice-hint" id="foldDimensions" aria-live="polite">Выберите размер листа в развороте.</p>
    </fieldset>`;
  }
  cardCalc();
@@ -2835,9 +2899,18 @@ function cardCalc(){
    const qtyEl=document.getElementById('lfQty');
    const creaseEl=document.querySelector('input[name=leafCrease]:checked');
    if(!sizeEl||!qtyEl)return;
+   const dimensions=document.getElementById('foldDimensions');
+   const format=sizeEl.selectedOptions[0]?.textContent.match(/([\d,]+)×([\d,]+)/);
+   if(dimensions&&format){
+     const panels=Number(creaseEl?.value||0)+1;
+     const width=Number(format[1].replace(',','.'));
+     const folded=(width/panels).toLocaleString('ru-RU',{maximumFractionDigits:2});
+     dimensions.textContent=panels===1?`Готовая листовка — ${format[1]} × ${format[2]} см`:
+       `В развороте — ${format[1]} × ${format[2]} см · В сложенном виде ≈ ${folded} × ${format[2]} см`;
+   }
    if(!sizeEl.value||!qtyEl.value||!creaseEl){
      lastCalcMeta=null;liveTotal.textContent='0 ₽';
-     breakdown.textContent='Заполните размер, тираж и вариант биговки.';
+     breakdown.textContent='Выберите размер и тираж.';
      return;
    }
    const basePer1000=+sizeEl.value||0;
@@ -2873,6 +2946,7 @@ function canvasCalc(){const q=enteredQuantity('cvq');if(!q){quantityPrompt();ret
 function selectedPostNames(){
  const names=[...document.querySelectorAll('.post:checked')].map(x=>x.dataset.name||x.parentElement?.querySelector('span')?.textContent||'').filter(Boolean);
  const mat=document.querySelector('select#matSelect')?.value || document.querySelector('input[name=mat]:checked')?.value;
+ if(current?.id==='magnets')return magnetPostNames(names);
  const autoCut=['paper','backlit','plastic'].includes(current?.id);
  if(autoCut && !names.includes('Резка прямоугольная (поштучно)')) names.push('Резка прямоугольная (поштучно)');
  return names;
@@ -2891,8 +2965,6 @@ function buildCurrentDetails(){
    if(current?.id==='paperStickers'&&m.paperStickers){
      lines.push(`Размер наклейки: ${m.wCm} × ${m.hCm} см`);
      lines.push(`Количество: ${m.qty||1} шт.`);
-     lines.push(`Листов SRA3: ${m.sheets||1}`);
-     if(m.cutCost)lines.push(`Порезка: ${R(m.cutCost)}`);
    } else if(current?.id==='fabric'){
      (m.images||[]).forEach(x=>lines.push(`Изображение ${x.n}: ${x.typeLabel} · ${x.sizeLabel}`));
      lines.push(`Количество изображений на одном комплекте: ${(m.images||[]).length||1}`);
@@ -3047,6 +3119,7 @@ function showValidationError(message,el=null){
  }
 }
 function validateCurrentBeforeAdd(){
+ if(current?.id==='paperStickers')return paperStickerCalc();
  if(!current)return {ok:false,msg:'Выберите категорию.'};
 
  if(typeof tagCalculatorSteps==='function')tagCalculatorSteps();
@@ -3411,21 +3484,22 @@ function volumeAdjustedItems(){
  cart.forEach((x,i)=>{if(x.meta?.area>0&&x.meta?.categoryId){const k=volumeGroupKey(x.meta);(areaGroups[k]??=[]).push({item:x,index:i});}});
  const out=cart.map(x=>({...x,meta:x.meta?{...x.meta}:x.meta}));
  for(const [group,refs] of Object.entries(areaGroups)){
-   if(refs.length<2)continue;
-   const totalArea=refs.reduce((sum,r)=>sum+(+r.item.meta.area||0),0);
-   if(totalArea<=0.25)continue;
+   const combinedArea=refs.reduce((sum,r)=>sum+(+r.item.meta.area||0),0);
+   const combine=refs.length>1 && combinedArea>0.25;
+   if(!combine && group!=='plastic-magnets')continue;
+   const totalArea=combine?combinedArea:0;
    const launchRef=group==='vinyl'?(refs.find(({item})=>item.meta.matId==='vReflectPrint')||refs[0]):null;
    refs.forEach(({item,index})=>{
      const m=item.meta;
      let launchOverride=null;
      if(launchRef)launchOverride=index===launchRef.index?vinylSetup(m.matId,totalArea):0;
-     const c=calcAreaPosition(m,totalArea,launchOverride);
+     const c=calcAreaPosition(m,totalArea||m.area,launchOverride);
      if(!c)return;
      const positionTotal=Math.round(c.total);
      const changed=positionTotal<item.total;
      out[index].originalTotal=+m.total||item.total;
      out[index].total=positionTotal;
-     out[index].meta={...m,combinedArea:totalArea,baseRate:c.pf.price,band:c.pf.band,launch:c.launch,extras:c.extras,total:positionTotal,volumeDiscount:changed,originalTotal:+m.total||item.total};
+     out[index].meta={...m,postNames:group==='plastic-magnets'?magnetPostNames(m.postNames):m.postNames,combinedArea:totalArea||undefined,baseRate:c.pf.price,band:c.pf.band,launch:c.launch,extras:c.extras,total:positionTotal,volumeDiscount:changed,originalTotal:+m.total||item.total};
    });
  }
  return out;
@@ -3453,6 +3527,11 @@ function showSimpleCartNotice(message){
 
 function orderDetailLines(item){
  const meta=item.meta||{};
+ if(meta.categoryId==='magnets'){
+   const material=products.find(product=>product.id==='magnets').opts.find(option=>option[1]===meta.matId)?.[0];
+   return [material,`Размер: ${meta.wCm} × ${meta.hCm} см`,`Количество: ${meta.qty} шт.`,
+     `Постобработка: ${magnetPostNames(meta.postNames).join(', ')}`].filter(Boolean);
+ }
  if(meta.winder){
    return [
      `Размер: ${meta.wCm} × ${meta.hCm} см`,
@@ -3480,13 +3559,22 @@ function escapeCartText(value){
  return String(value??'').replace(/[&<>]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[char]));
 }
 
+function orderPriceRows(base){
+ return [['Наличными (предоплата)',R(base)],['Переводом',R(base*TRANSFER_MULTIPLIER)],['По счёту',R(base*INVOICE_MULTIPLIER)]];
+}
+function orderPriceGuide(base){
+ return `<h3 class="order-price-title">Стоимость заказа</h3>
+   <p class="order-payment-note">Выберите способ оплаты в чате с менеджером.</p>
+   <dl class="order-price-list">${orderPriceRows(base).map(([label,price])=>
+     `<div><dt>${label}</dt><dd>${price}</dd></div>`).join('')}</dl>`;
+}
 function renderCart(){
  saveCartDraft();
  const priced=volumeAdjustedItems();
  cartItems.className=cart.length?'':'empty';
  cartItems.innerHTML=cart.length?priced.map((x,i)=>{const active=cart[i]===editingCartItem;return `<div class="item cart-editable${active?' cart-editing':''}"><div class="itemtop"><b>${i+1}. ${escapeCartText(cartItemTitle(x))}</b><div class="cart-actions"><button type="button" class="duplicate-cart" title="Дублировать позицию" aria-label="Дублировать позицию" onclick="duplicateCartItem(${i})">⧉</button>${active?`<button type="button" class="edit-cart save-cart-edit" title="Сохранить изменения" aria-label="Сохранить изменения" onclick="addToCart()">✓</button>`:`<button type="button" class="edit-cart" title="Редактировать заказ" aria-label="Редактировать заказ" onclick="openCartItemForEdit(${i})">✎</button>`}<button type="button" class="remove" title="Удалить заказ" aria-label="Удалить заказ" onclick="removeCartItem(${i})">×</button></div></div>${compactCartDetails(x)?`<div class="muted cart-details">${escapeCartText(compactCartDetails(x))}</div>`:''}<div class="price">${R(x.total)}</div></div>`;}).join(''):'Пока заказов нет.';
  const base=priced.reduce((s,x)=>s+x.total,0);
- grandCash.textContent=R(base);grandCard.textContent=R(base*TRANSFER_MULTIPLIER);grandInvoice.textContent=R(base*INVOICE_MULTIPLIER);
+ cartPriceGuide.innerHTML=orderPriceGuide(base);
  const checkoutStartBtn=document.getElementById('checkoutStartBtn');
  if(checkoutStartBtn)checkoutStartBtn.disabled=!cart.length;
 }
@@ -3766,14 +3854,7 @@ renderCats();renderCart();initProductSearch();
         <h3 id="checkoutItemsTitle">Проверьте позиции</h3>
         <div id="checkoutItems" class="checkout-items"></div>
       </section>
-      <section class="checkout-card" aria-labelledby="checkoutPaymentTitle">
-        <h3 id="checkoutPaymentTitle">Выберите способ оплаты</h3>
-        <div class="checkout-payment-options">
-          <label class="checkout-payment-option"><input type="radio" name="checkoutPayment" value="cash" checked><span>Наличными (предоплата)</span></label>
-          <label class="checkout-payment-option"><input type="radio" name="checkoutPayment" value="transfer"><span>Переводом <small>+8%</small></span></label>
-          <label class="checkout-payment-option"><input type="radio" name="checkoutPayment" value="invoice"><span>По счёту <small>+10%</small></span></label>
-        </div>
-      </section>
+      <section id="checkoutPriceGuide" class="checkout-card"></section>
       <section class="checkout-card checkout-chat-fallback" id="checkoutCopyFallback" hidden>
         <label for="checkoutOrderText">Скопируйте заказ вручную</label>
         <textarea id="checkoutOrderText" readonly rows="6"></textarea>
@@ -3782,7 +3863,6 @@ renderCats();renderCart();initProductSearch();
       <p class="checkout-chat-hint">В чате вставьте скопированный заказ. Приложите макеты к сообщению и укажите номера позиций.</p>
     </div>
     <footer class="checkout-chat-footer">
-      <div class="checkout-chat-total"><span id="checkoutTotalLabel">Итого наличными (предоплата)</span><strong id="checkoutSelectedTotal" aria-live="polite">0 ₽</strong></div>
       <div class="checkout-chat-actions">
         <button type="button" class="checkout-secondary" onclick="closeCheckout()">К корзине</button>
         <button type="button" class="checkout-primary" onclick="sendCheckoutToChat('vk')">Скопировать и открыть VK</button>
@@ -3797,30 +3877,23 @@ const CHECKOUT_CHAT_LINKS={
  vk:{name:'VK',url:'https://vk.ru/write1079224055'},
  max:{name:'MAX',url:'https://max.ru/u/f9LHodD0cOJvjQyc7x4p_q-BXrJi4yZ0I1xOESctfY1BMOKcee_-WmF26eA'}
 };
-const CHECKOUT_PAYMENT_LABELS={cash:'наличными (предоплата)',transfer:'переводом',invoice:'по счёту'};
 let checkoutReturnFocus=null;
 function checkoutCurrentItems(){return volumeAdjustedItems();}
 function checkoutItemPrice(item){return Number(item.total);}
-function checkoutTotals(items=checkoutCurrentItems()){
- const cash=items.reduce((sum,item)=>sum+checkoutItemPrice(item),0);
- return {cash,transfer:Math.round(cash*TRANSFER_MULTIPLIER),invoice:Math.round(cash*INVOICE_MULTIPLIER)};
-}
-function checkoutSelectedPayment(){
- const value=document.querySelector('input[name="checkoutPayment"]:checked')?.value;
- return Object.hasOwn(CHECKOUT_PAYMENT_LABELS,value)?value:'cash';
+function checkoutTotal(items=checkoutCurrentItems()){
+ return items.reduce((sum,item)=>sum+checkoutItemPrice(item),0);
 }
 function checkoutItemDetails(item){return compactCartDetails(item);}
-function buildCartOrderText(payment=checkoutSelectedPayment(),items=checkoutCurrentItems()){
+function buildCartOrderText(items=checkoutCurrentItems()){
  const lines=items.map((item,index)=>[
    `${index+1}. ${cartItemTitle(item)}`,
    ...orderDetailLines(item).map(line=>`• ${line}`),
    `Стоимость позиции: ${R(checkoutItemPrice(item))}`
  ].join('\n'));
- const total=checkoutTotals(items)[payment];
  return [
    'Здравствуйте! Хочу оформить заказ.',
    ...lines,
-   `Оплата: ${CHECKOUT_PAYMENT_LABELS[payment]}`+`\nИтого: ${R(total)}`
+   `Стоимость заказа:\n${orderPriceRows(checkoutTotal(items)).map(([label,price])=>`${label} — ${price}`).join('\n')}\nСпособ оплаты согласуем в чате.`
  ].join('\n\n');
 }
 function renderCheckoutItems(){
@@ -3839,9 +3912,7 @@ function renderCheckoutItems(){
  }
 }
 function updateCheckoutTotals(){
- const payment=checkoutSelectedPayment();
- document.getElementById('checkoutTotalLabel').textContent=`Итого ${CHECKOUT_PAYMENT_LABELS[payment]}`;
- document.getElementById('checkoutSelectedTotal').textContent=R(checkoutTotals()[payment]);
+ document.getElementById('checkoutPriceGuide').innerHTML=orderPriceGuide(checkoutTotal());
  document.getElementById('checkoutCopyFallback').hidden=true;
  document.getElementById('checkoutChatStatus').textContent='';
 }
@@ -3886,7 +3957,6 @@ async function sendCheckoutToChat(channel){
  field.select();
 }
 const checkoutOverlay=document.getElementById('checkoutOverlay');
-checkoutOverlay.addEventListener('change',e=>{if(e.target.name==='checkoutPayment')updateCheckoutTotals();});
 checkoutOverlay.addEventListener('click',e=>{if(e.target===checkoutOverlay)closeCheckout();});
 checkoutOverlay.addEventListener('keydown',e=>{
  if(e.key==='Escape'){e.preventDefault();closeCheckout();}
@@ -5341,29 +5411,22 @@ function tagCalculatorSteps(){
  function updateBar(){
    const b=ensureBar();if(!b)return;
    const cur=q('.sp-current',b),price=q('.sp-price',b),total=q('.sp-total',b);
-   const card=q('.sp-card',b),invoice=q('.sp-invoice',b);
    const adjusted=typeof volumeAdjustedItems==='function'?volumeAdjustedItems():(window.cart||[]);
    const cartCash=adjusted.reduce((sum,x)=>sum+(+x.total||0),0);
-   const cartCard=cartCash*TRANSFER_MULTIPLIER;
-   const cartInvoice=cartCash*INVOICE_MULTIPLIER;
 
    const live=Number(String(liveTotal?.textContent||'').replace(/[^0-9,.-]/g,'').replace(',','.'))||0;
    const inCategory=isOpen()&&current;
 
    if(inCategory){
      if(cur)cur.textContent=current.name||'Текущая позиция';
-     if(price)price.textContent=R(live);
-     if(card)card.textContent='Перевод '+R(live*TRANSFER_MULTIPLIER);
-     if(invoice)invoice.textContent='Счёт '+R(live*INVOICE_MULTIPLIER);
+     if(price)price.textContent=liveTotal.textContent==='По запросу'?'По запросу':R(live);
      if(total){
        total.style.display='block';
-       total.innerHTML=`<span class="sp-total-label">В корзине</span><span>Нал. ${R(cartCash)}</span><span>Перевод ${R(cartCard)}</span><span>Счёт ${R(cartInvoice)}</span>`;
+       total.innerHTML=`<span class="sp-total-label">В корзине</span><span>${R(cartCash)}</span>`;
      }
    }else{
      if(cur)cur.textContent='Общая стоимость заказа';
      if(price)price.textContent=R(cartCash);
-     if(card)card.textContent='Перевод '+R(cartCard);
-     if(invoice)invoice.textContent='Счёт '+R(cartInvoice);
      if(total){
        total.style.display='block';
        total.innerHTML=`<span class="sp-total-label">${adjusted.length?`${adjusted.length} поз.`:'Корзина пуста'}</span>`;
@@ -5435,7 +5498,7 @@ function tagCalculatorSteps(){
    let b=q('#stickyPriceBarV6');
    if(!b){
      b=document.createElement('div');b.id='stickyPriceBarV6';
-     b.innerHTML='<div class="sp-main"><div class="sp-current">Текущая позиция</div><div class="sp-price">0 ₽</div><div class="sp-payments"><span class="sp-card">Перевод: 0 ₽</span><span class="sp-invoice">Счёт: 0 ₽</span></div><div class="sp-total"></div></div><button type="button" class="sp-add" aria-label="Добавить позицию в заказ">+</button><button type="button" class="sp-cart" title="Перейти в корзину" aria-label="Перейти в корзину"><span class="sp-cart-icon">🛒</span><span class="sp-cart-count">0</span></button>';
+     b.innerHTML='<div class="sp-main"><div class="sp-current">Текущая позиция</div><div class="sp-price">0 ₽</div><div class="sp-total"></div></div><button type="button" class="sp-add" aria-label="Добавить позицию в заказ">+</button><button type="button" class="sp-cart" title="Перейти в корзину" aria-label="Перейти в корзину"><span class="sp-cart-icon">🛒</span><span class="sp-cart-count">0</span></button>';
      document.body.appendChild(b);
    }
    const cart=q('.sp-cart',b);
@@ -7202,3 +7265,288 @@ html body #form .canvas-hook-option>.example-thumb{
  margin:0!important;transform:none!important;
 }
 </style>
+
+<style id="dark-readable-controls">
+/* Important declarations in this layer take precedence over the legacy light-theme rules. */
+@layer dark-contrast {
+ html[data-theme=dark] {
+  --read-text:#f1f5ff;
+  --read-muted:#b8c6da;
+  --read-field:#111c2c;
+  --read-surface:#182231;
+  --read-raised:#223148;
+  --read-border:#536982;
+  --read-focus:#8ad4ff;
+ }
+ html[data-theme=dark] #form .param-block {
+  background:var(--read-surface)!important;
+  color:var(--read-text)!important;
+ }
+ html[data-theme=dark] #form .param-block :is(label,legend),
+ html[data-theme=dark] #form :is(h2,h3,h4),
+ html[data-theme=dark] .cart :is(h2,h3,h4,.carttotal),
+ html[data-theme=dark] .cart .carttotal > :last-child,
+ html[data-theme=dark] .checkout-sheet :is(h2,h3,legend,label,strong) {
+  color:var(--read-text)!important;
+ }
+ html[data-theme=dark] .cart .carttotal > :first-child,
+ html[data-theme=dark] :is(.cart-pay-title,.cart-pay-caption,.carttotals-title,.ux-step-summary-edit,.checkout-chat-hint,#checkoutChatStatus){
+  color:var(--read-muted)!important;
+ }
+ html[data-theme=dark] :is(#form,.checkout-sheet,.smart-search-box) :is(select,textarea,input:not([type=radio]):not([type=checkbox]):not([type=hidden])){
+  color:var(--read-text)!important;
+  -webkit-text-fill-color:var(--read-text)!important;
+  background:var(--read-field)!important;
+  border-color:var(--read-border)!important;
+  color-scheme:dark!important;
+  opacity:1!important;
+ }
+ html[data-theme=dark] :is(#form,.checkout-sheet,.smart-search-box) :is(input,textarea)::placeholder{
+  color:var(--read-muted)!important;
+  -webkit-text-fill-color:var(--read-muted)!important;
+  opacity:1!important;
+ }
+ html[data-theme=dark] #form select option{
+  background:var(--read-field)!important;
+  color:var(--read-text)!important;
+ }
+ html[data-theme=dark] :is(#form,.checkout-sheet) :is(select,textarea,input):focus-visible{
+  outline:2px solid var(--read-focus)!important;
+  outline-offset:2px!important;
+ }
+ html[data-theme=dark] #form .note{
+  background:#30281f!important;
+  border-color:#675339!important;
+  color:#f2dfc0!important;
+ }
+ html[data-theme=dark] #form .cut-warning{
+  background:#35281a!important;
+  border-color:#775639!important;
+  color:#ffe1ac!important;
+ }
+ html[data-theme=dark] #form .ux-step-summary{
+  background:var(--read-raised)!important;
+  color:var(--read-text)!important;
+  border-color:var(--read-border)!important;
+ }
+ html[data-theme=dark] #form .ux-step-summary :is(.ux-step-summary-text,strong,b){
+  color:var(--read-text)!important;
+ }
+}
+</style>
+<style>
+@layer dark-contrast {
+ html[data-theme=dark] .carttotals::before{color:var(--read-text)!important}
+}
+</style>
+
+<style id="calculator-order-and-choices">
+.order-estimate{border-top:1px solid var(--line);padding-top:12px;margin:12px 0}
+.order-estimate-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-weight:700}
+.order-estimate-total strong{white-space:nowrap;font-size:1.15em}
+.order-payment-note,.compact-choice-hint,.included-magnet-cut{margin:8px 0 0;color:#475569;font-size:13px;line-height:1.45}
+.checkout-body>.order-payment-note{margin:0}
+.checkout-chat-actions .checkout-primary{background:#14599d;color:#fff}
+.included-magnet-cut{margin:0 0 12px}
+.compact-choice-block{min-inline-size:0}
+.compact-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fold-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+#form .compact-choice{
+ display:flex;align-items:center;gap:8px;width:100%;min-width:0;min-height:56px;
+ margin:0;padding:8px 10px;border:1px solid #b7c4d4;border-radius:11px;
+ background:#fff;color:#172131;cursor:pointer;line-height:1.25
+}
+#form .compact-choice:has(input:checked){border-color:#1474ba;box-shadow:inset 0 0 0 1px #1474ba;background:#eff8ff}
+#form .compact-choice:focus-within{outline:2px solid #68c5ff;outline-offset:2px}
+#form .compact-choice input[type=radio]{
+ position:static!important;appearance:auto!important;opacity:1!important;
+ flex:0 0 16px;width:16px!important;height:16px!important;margin:0!important;accent-color:#2385cf
+}
+.compact-choice>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.compact-choice small{display:block;margin-top:3px;font-weight:400;color:#475569}
+.compact-choice-image{flex:0 0 54px;width:54px;height:40px;object-fit:cover;border-radius:6px}
+#stickyPriceBarV6 .sp-payments{display:none!important}
+@layer dark-contrast {
+ html[data-theme=dark] :is(.order-estimate-total,.checkout-chat-total,.checkout-order-info b,.checkout-order-item-main strong,.checkout-chat-actions button){color:var(--read-text)!important}
+ html[data-theme=dark] :is(.order-payment-note,.compact-choice-hint,.included-magnet-cut,.compact-choice small,.checkout-order-info span){color:var(--read-muted)!important}
+ html[data-theme=dark] .checkout-chat-actions .checkout-primary{background:#14599d!important}
+ html[data-theme=dark] :is(.checkout-edit,#checkoutManualChat){color:var(--read-focus)!important}
+ html[data-theme=dark] .checkout-order-index{background:#263c52!important;color:var(--read-text)!important}
+ html[data-theme=dark] #form .compact-choice{background:var(--read-raised)!important;color:var(--read-text)!important;border-color:var(--read-border)!important}
+ html[data-theme=dark] #form .compact-choice:has(input:checked){background:#24445d!important;border-color:var(--read-focus)!important}
+}
+@media(max-width:540px){
+ .compact-choice-grid:not(.fold-choices){grid-template-columns:1fr}
+ #form .fold-choices .compact-choice{padding:7px;gap:5px}
+}
+</style>
+
+<style id="illustrations-and-price-guide">
+#form .illustrated-choice{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;min-width:0;
+ border:1px solid #b7c4d4;border-radius:11px;background:#fff;color:#172131
+}
+#form .illustrated-choice:has(input:checked){border-color:#1474ba;box-shadow:inset 0 0 0 1px #1474ba;background:#eff8ff}
+#form .illustrated-choice>.compact-choice{
+ border:0!important;background:transparent!important;box-shadow:none!important;min-height:56px
+}
+#form .compact-zoom{
+ position:relative;align-self:center;width:60px;height:44px;margin:4px 6px 4px 0;padding:0;
+ border:0;border-radius:7px;background:#24364d;overflow:hidden;cursor:zoom-in
+}
+#form .compact-zoom:focus-visible{outline:2px solid #1875bf;outline-offset:2px}
+.compact-zoom img{display:block;width:100%;height:100%;object-fit:cover}
+.compact-zoom-mark{
+ position:absolute;right:2px;bottom:2px;border-radius:50%;width:16px;height:16px;
+ background:#172131;color:#fff;font:700 14px/16px system-ui;text-align:center
+}
+.example-gallery-inner{position:relative;padding-top:58px!important}
+.example-gallery-close{
+ position:absolute;right:12px;top:10px;min-width:40px;height:40px;border:1px solid #7e91a8;
+ border-radius:10px;background:#fff;color:#172131;font-size:25px;line-height:1;cursor:pointer
+}
+.example-gallery-close:focus-visible{outline:2px solid #2385cf;outline-offset:2px}
+.example-gallery-item img{object-fit:contain;height:auto;min-height:0;max-height:70dvh}
+.order-price-title,.checkout-card .order-price-title{font-size:15px;margin:0}
+.order-payment-note{margin:5px 0 8px;font-size:13px}
+.order-price-list{margin:0;font-size:14px}
+.order-price-list>div{
+ display:flex;justify-content:space-between;align-items:baseline;
+ gap:10px;padding:6px 0;border-top:1px solid var(--line,#b7c4d4)
+}
+.order-price-list dd{margin:0;font-weight:800;white-space:nowrap}
+@layer dark-contrast {
+ html[data-theme=dark] #form .illustrated-choice{background:var(--read-raised)!important;color:var(--read-text)!important;border-color:var(--read-border)!important}
+ html[data-theme=dark] #form .illustrated-choice:has(input:checked){background:#24445d!important;border-color:var(--read-focus)!important}
+ html[data-theme=dark] #form .illustrated-choice>.compact-choice{background:transparent!important}
+ html[data-theme=dark] :is(.order-price-title,.order-price-list){color:var(--read-text)!important}
+ html[data-theme=dark] .example-gallery-close{background:var(--read-raised)!important;color:var(--read-text)!important}
+}
+@media(max-width:620px){
+ .fold-choices{grid-template-columns:1fr}
+}
+</style>
+
+<style>
+.banner-finishes{display:grid;gap:9px;margin-top:12px}
+#form .banner-finishes input[type=checkbox]{position:static!important;appearance:auto!important;width:17px!important;height:17px!important;flex:none;margin:0!important;opacity:1!important}
+#paperSizeNotice{font-size:14px;line-height:1.45;color:#a11b37}
+html[data-theme=dark] #paperSizeNotice{color:#ffb9be}
+</style>
+<style>
+.size-comparison{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:14px 0 4px;grid-column:1/-1;font-size:14px;line-height:1.55;min-width:0}
+.size-comparison canvas{display:block;width:190px;max-width:100%;height:auto;border-bottom:1px solid #849bb580}
+.size-comparison small{display:block;font-size:13px;color:#496078}
+html[data-theme=dark] .size-comparison small{color:#c1d5e9}
+.copycenter-wrap .size-comparison{margin:0}
+</style>
+<script>
+(()=>{
+ const panel=document.getElementById('form');
+ const hand=new Path2D('M24 100 C24 88 17 82 11 72 L1 52 Q-2 43 6 46 L18 59 L12 17 Q12 9 20 13 L26 42 L25 5 Q26 -3 34 2 L37 40 L40 10 Q43 3 49 9 L47 44 L53 25 Q57 19 61 26 L58 58 Q58 73 49 86 L49 100 Z');
+ const person=new Path2D('M16 0 C7 0 9 12 13 13 L13 16 L5 19 Q2 20 2 26 L0 49 Q2 54 4 50 L8 28 L8 49 L9 95 L5 98 L5 100 L14 100 L16 55 L18 100 L27 100 L27 98 L23 95 L24 49 L24 28 L28 50 Q30 54 32 49 L30 26 Q30 20 27 19 L19 16 L19 13 C23 12 25 0 16 0Z');
+ const cm=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2})+' см';
+ function comparison(anchor,w,h,caption=''){
+   if(!anchor||!(w>0&&h>0)||!Number.isFinite(w+h))return;
+   const block=anchor.closest('.fabric-image-item,.param-block,.copycenter-wrap')||anchor.parentElement;
+   const key=[w,h,caption].join('/');
+   let figure=Array.from(block.children).find(child=>child.dataset.scaleKey===key);
+   if(figure){active.add(figure);return;}
+   const small=Math.max(w,h)<=45;
+   const reference=small?18:170;
+   const ratio=small?.61:.32;
+   const scale=Math.min(104/Math.max(h,reference),172/(w+reference*ratio));
+   const width=w*scale,height=h*scale,refHeight=reference*scale;
+   figure=document.createElement('div');
+   figure.className='size-comparison';
+   figure.dataset.scaleKey=key;
+   const canvas=document.createElement('canvas');
+   canvas.width=570;canvas.height=324;
+   canvas.setAttribute('aria-hidden','true');
+   const ctx=canvas.getContext('2d');
+   ctx.scale(3,3);
+   const left=(190-width-refHeight*ratio-14)/2;
+   ctx.fillStyle='rgba(52,171,239,.25)';
+   ctx.strokeStyle='#279ee7';
+   ctx.fillRect(left,107-height,width,height);
+   ctx.strokeRect(left,107-height,width,height);
+   ctx.translate(left+width+14,107-refHeight);
+   ctx.scale(refHeight/100,refHeight/100);
+   ctx.fillStyle='#6487aa';
+   ctx.fill(small?hand:person);
+   const text=document.createElement('div');
+   for(const line of [caption,'↔ Ширина '+cm(w),'↕ Высота '+cm(h)]){
+     if(!line)continue;
+     const row=document.createElement('div');
+     row.textContent=line;
+     text.append(row);
+   }
+   const legend=document.createElement('small');
+   legend.textContent=small?'Кисть ≈ 18 см':'Рост ≈ 170 см';
+   text.append(legend);
+   figure.append(canvas,text);
+   active.add(figure);
+   block.append(figure);
+ }
+ const active=new Set();
+ const find=selector=>panel.querySelector(selector);
+ const choice=name=>find('input[name="'+name+'"]:checked')?.value;
+ function parseSize(text){
+   const pair=text?.replaceAll(',','.').match(/([0-9.]+)\s*[×xх]\s*([0-9.]+)/i);
+   return pair?[Number(pair[1]),Number(pair[2])]:[0,0];
+ }
+ function update(){
+   active.clear();
+   const pair=(width,height)=>{
+     const field=find('#'+width);
+     if(field)comparison(field,Number(field.value),Number(find('#'+height)?.value));
+   };
+   pair('paperStickerW','paperStickerH');
+   if(!find('#paperFormat')||choice('paperSizeMode')==='custom')pair('w','h');
+   if(choice('photoWideSizeMode')==='custom')pair('photoWideW','photoWideH');
+   if(find('#digitalFormat')?.value==='CUSTOM')pair('digitalW','digitalH');
+   for(const id of ['photoSize','photoWideFormat','flagStandardSize','paperFormat','digitalFormat','digitalMultiFormat','cv','lfSize']){
+     const select=find('#'+id);
+     if(!select)continue;
+     if(id==='paperFormat'&&choice('paperSizeMode')!=='format')continue;
+     if(id==='photoWideFormat'&&choice('photoWideSizeMode')!=='format')continue;
+     const [w,h]=parseSize(select.selectedOptions[0]?.textContent);
+     comparison(select,w,h);
+     const folds=Number(choice('leafCrease'));
+     if(id==='lfSize'&&folds)comparison(find('.fold-choices'),w/(folds+1),h,'После сгиба ≈');
+   }
+   const winder=find('[name=winderSize]:checked');
+   if(winder)comparison(winder,60,Number(winder.value.slice(1)),'Полотно');
+   if(choice('plasticCardSizeMode')==='custom')pair('plasticCardCustomW','plasticCardCustomH');
+   if(choice('plasticCardSizeMode')==='standard')comparison(find('[name=plasticCardSizeMode]'),8.5,5.4);
+   if(choice('bizPlasticSizeMode')){
+     const bank=choice('bizPlasticSizeMode')==='bank';
+     comparison(find('[name=bizPlasticSizeMode]'),bank?8.5:9,bank?5.4:5);
+   }
+   if(find('#cardVariant,#cardExType'))comparison(find('#cardVariant,#cardExType'),9,5,'Визитка');
+   for(const item of panel.querySelectorAll('.fabric-image-item')){
+     const field=item.querySelector('.fabric-size:checked');
+     if(!field)continue;
+     const dims=field.value==='custom'?[Number(item.querySelector('.fabric-w').value),Number(item.querySelector('.fabric-h').value)]:parseSize(field.closest('label').textContent);
+     comparison(field,...dims,'Нанесение');
+   }
+   const copy=find('.copycenter-wrap');
+   if(copy){
+     for(const [format,w,h] of [['А4',21,29.7],['А3',29.7,42]]){
+       if(copy.querySelector('table')?.textContent.includes(format))comparison(copy,w,h,format);
+     }
+   }
+   for(const el of panel.querySelectorAll('.size-comparison'))if(!active.has(el))el.remove();
+ }
+ let frame;
+ function schedule(){
+   if(!frame)frame=requestAnimationFrame(()=>{frame=0;update();});
+ }
+ panel.addEventListener('input',schedule);
+ panel.addEventListener('change',schedule);
+ new MutationObserver(records=>{
+   if(records.some(record=>Array.from(record.addedNodes).some(node=>node.nodeType===1&&!node.matches('.size-comparison'))))schedule();
+ }).observe(panel,{subtree:true,childList:true});
+ schedule();
+})();
+</script>
